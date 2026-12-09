@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılbaşı Sürprizini Seç 🎄✨</title>
+<style>
+:root{--wine:#3a1721;--wine2:#572632;--gold:#e8c18a;--cream:#fff5e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#673342,#210d14 65%);color:var(--cream);font-family:Georgia,serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:22px 16px 48px}.panel{background:#32151e;border:1px solid #8e654d;border-radius:24px;padding:22px;box-shadow:0 18px 55px #10060a99}
+h1,h2,p{text-align:center}h1{font-size:clamp(2rem,7vw,3.2rem);color:#f7d8aa;margin:12px 0}h2{color:#f3d4b0}.sub{line-height:1.6;color:#f1ddcf}
+button{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(120deg,#f3d19c,#c28a50);color:#32151e;font-weight:bold;font-size:1rem;cursor:pointer;width:100%;margin-top:14px}
+button:disabled{opacity:.4;cursor:not-allowed}.hero{font-size:5rem;text-align:center;padding:22px 0}.progress{height:6px;background:#69404a;border-radius:9px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;background:var(--gold);transition:width .3s}
+.giftimg{width:100%;height:300px;object-fit:cover;border-radius:18px;background:#6c4a4b}.giftname{text-align:center;font-size:1.8rem;color:#f7d8aa;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.option{display:block;background:#512631;border:1px solid #80545b;border-radius:15px;padding:9px;cursor:pointer}.option:has(input:checked){outline:3px solid var(--gold);background:#69404a}.option img{width:100%;height:125px;object-fit:cover;border-radius:10px}.option span{display:block;text-align:center;padding:8px 3px 4px;font-size:.98rem}.option input{accent-color:#e8c18a}
+.hidden{display:none}.bubble{background:#fff5e9;color:#623643;border-radius:25px;padding:22px;margin-top:20px;position:relative;text-align:center;line-height:1.55;font-size:1.25rem}.bear{font-size:8rem;text-align:center;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{transform:translateY(180px);opacity:0}to{transform:translateY(0);opacity:1}}.bubble{animation:pop .55s .65s both;transform-origin:bottom center}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.foot{text-align:center;color:#d9b99d;font-size:.8rem;margin-top:24px}
+@media(max-width:480px){.grid{gap:8px}.option img{height:105px}.panel{padding:16px}.giftimg{height:245px}}
+</style></head>
+<body><main><section class="panel" id="intro">
+<div class="hero">🎄✨🎁</div><h1>2027'ye Hoş Geldin!</h1>
+<p class="sub">Yeni bir yıl, yeni umutlar, yeni sürprizler...<br><b>2027 yılı başlıyor sevgilim. Yeni yıldan beklentin ne?</b></p>
+<h2>HEDİYELERİ SEÇME ZAMANI! 🎁</h2><p class="sub">Senin için küçük bir sürpriz hazırladım. Hazır mısın?</p>
+<button onclick="start()">Sürprizi Başlat ✨</button></section>
+<section class="panel hidden" id="slides"><div id="count"></div><div class="progress"><div class="bar" id="bar"></div></div><img class="giftimg" id="slideimg" alt="Hediye fotoğrafı"><div class="giftname" id="slidename"></div><p class="sub">Bakalım bu hediye yüzünü güldürecek mi? ❤️</p><button onclick="next()">Sıradaki Sürpriz →</button><button style="background:#77515a;color:white" onclick="prev()">← Geri</button></section>
+<section class="panel hidden" id="choices"><h1>Son karar senin! 🎁</h1><p class="sub">Bütün hediyeler burada. Sadece birini seçebilirsin. ❤️</p><div class="grid" id="grid"></div><button id="send" disabled onclick="finish()">Seçimimi Gönder 🎁</button></section>
+<section class="panel hidden" id="final"><h1>Sürprizzz! 🥹❤️</h1><p id="chosen"></p><div class="bear">🧸</div><div class="bubble">💭<br><b>Güzel seçim canım şifam! ❤️</b><br>Ama bu sadece yılbaşı için değil bu hediyelerin hepsini alacağım sana jsjsjs 😂❤️</div><p class="sub">İyi ki varsın sevgilim! 🎄</p></section>
+<div class="foot">2027 • With Love ♡</div></main>
+<script>
+const gifts=[
+["Kuğu kolye","https://loremflickr.com/800/600/swan,pendant,necklace"],
+["Peluş tavşan","https://loremflickr.com/800/600/plush,bunny,toy"],
+["Bileklik","https://loremflickr.com/800/600/gold,bracelet,jewelry"],
+["Termos","https://loremflickr.com/800/600/thermos,bottle"],
+["Saç düzleştirici","https://loremflickr.com/800/600/hair,straightener"],
+["Bluetooth kulaklık","https://loremflickr.com/800/600/wireless,earbuds"],
+["Peluş ayıcık","https://loremflickr.com/800/600/teddy,bear,plush"],
+["Atkı + eldiven","https://loremflickr.com/800/600/scarf,gloves,winter"],
+["Galatasaray forması","https://loremflickr.com/800/600/Galatasaray,football,jersey"],
+["12 diskli tavan yansıtıcı gece lambası","https://loremflickr.com/800/600/galaxy,star,projector,lamp"],
+["Saat","https://loremflickr.com/800/600/womens,wristwatch"],
+["Şahmeran","https://loremflickr.com/800/600/turkish,jewelry,hand,bracelet"]
+];
+let index=0,chosen="";
+function show(id){["intro","slides","choices","final"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function start(){show("slides");render()}
+function render(){document.getElementById("count").textContent=`HEDİYE ${index+1} / 12`;document.getElementById("bar").style.width=((index+1)/12*100)+"%";document.getElementById("slidename").textContent=gifts[index][0]+" ❤️";document.getElementById("slideimg").src=gifts[index][1];document.querySelector("#slides button").textContent=index===11?"Seçim Tablosuna Geç 🎁":"Sıradaki Sürpriz →"}
+function next(){if(index===11){buildChoices();show("choices")}else{index++;render()}}
+function prev(){if(index===0)show("intro");else{index--;render()}}
+function buildChoices(){document.getElementById("grid").innerHTML=gifts.map((g,i)=>`<label class="option"><img src="${g[1]}" alt="${g[0]}"><span><input type="radio" name="gift" value="${g[0]}" onchange="pick(this.value)"> ${g[0]}</span></label>`).join("")}
+function pick(v){chosen=v;document.getElementById("send").disabled=false}
+function finish(){document.getElementById("chosen").textContent="Seçimin: "+chosen+" ❤️";show("final")}
+</script></body></html>
